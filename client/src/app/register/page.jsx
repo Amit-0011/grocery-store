@@ -48,16 +48,19 @@ const Register = () => {
 
         if (formFields.name == "") {
             context?.alertBox("error", "Please enter full name")
+            setIsLoading(false)
             return false
         }
 
         if (formFields.email == "") {
             context?.alertBox("error", "Please enter your email")
+            setIsLoading(false)
             return false
         }
 
         if (formFields.password == "") {
             context?.alertBox("error", "Please enter your password")
+            setIsLoading(false)
             return false
         }
 
@@ -66,6 +69,7 @@ const Register = () => {
                 setIsLoading(false);
                 context?.alertBox("success", res?.message);
                 Cookies.set('userEmail', formFields.email);
+                Cookies.set('actionType', 'verifyEmail');
 
                 setFormFields({
                     name: "",
@@ -151,4 +155,4 @@ const Register = () => {
 
 export default Register
 
-// tiem 44min #18
+// time  #19

@@ -1,7 +1,7 @@
 "use client"
 import { useState } from "react"
 import { MyContext } from "./ThemeProvider"
-import toast from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 
 const ThemeProvider = ({ children }) => {
 
@@ -29,6 +29,7 @@ const ThemeProvider = ({ children }) => {
     return (
         <MyContext.Provider value={values}>
             {children}
+            <Toaster />
         </MyContext.Provider>
     )
 }
