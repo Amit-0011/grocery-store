@@ -1,6 +1,7 @@
 "use client"
 import { useState } from "react"
 import { MyContext } from "./ThemeProvider"
+import toast from "react-hot-toast";
 
 const ThemeProvider = ({ children }) => {
 
@@ -10,10 +11,19 @@ const ThemeProvider = ({ children }) => {
         setIsOpenAddressBox(!isOpenAddressBox)
     }
 
+    const alertBox = (type, msg) => {
+        if (type === 'success') {
+            toast.success(msg)
+        } else {
+            toast.error(msg)
+        }
+    }
+
     const values = {
         setIsOpenAddressBox,
         isOpenAddressBox,
-        isOpenAddressPannel
+        isOpenAddressPannel,
+        alertBox
     }
 
     return (
