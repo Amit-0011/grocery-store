@@ -1,5 +1,5 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import { FaEye } from "react-icons/fa";
@@ -7,12 +7,91 @@ import { FaEyeSlash } from "react-icons/fa";
 import { Button } from '@mui/material';
 import Link from 'next/link';
 import { FcGoogle } from "react-icons/fc";
+import { useRouter } from 'next/navigation';
+import { MyContext } from '@/context/ThemeProvider';
+import Cookies from 'js-cookie';
+import CircularProgress from '@mui/material/CircularProgress';
+import { postData } from '@/utils/api';
 
 
 
 const Login = () => {
 
     const [isShowPassword, setIsShowPassword] = useState(false)
+    const [isLoading, setIsLoading] = useState(false);
+
+    const [formFields, setFormFields] = useState({
+        email: "",
+        password: ""
+    })
+
+    const context = useContext(MyContext);
+
+    const router = useRouter();
+
+    useEffect(()=> {
+        const token = Cookies.get("accessToken")
+        if (token !== undefined && token !== null && token !== "") {
+            router.push("/");
+        }
+    },[]);
+
+    const onChangeInput = (e) => {
+        const { name, value } = e.target;
+        setFormFields(() => {
+            return {
+                ...formFields,
+                [name]: value
+            }
+        })
+    }
+
+    const validateValue = Object.values(formFields).every(el => el)
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        setIsLoading(true);
+
+        if (formFields.email == "") {
+            context?.alertBox("error", "Please enter your email")
+            setIsLoading(false)
+            return false
+        }
+
+        if (formFields.password == "") {
+            context?.alertBox("error", "Please enter your password")
+            setIsLoading(false)
+            return false
+        }
+
+        postData("/api/user/login", formFields).then((res) => {
+            if (res?.error !== true) {
+                setIsLoading(false);
+                context?.alertBox("success", res?.message);
+                Cookies.set('accessToken', res?.data?.accessToken);
+                Cookies.set('refreshToken', res?.data?.refreshToken);
+
+                setFormFields({
+                    email: "",
+                    password: ""
+                });
+
+                context.setIsLogin(true);
+                router.push("/")
+
+            } else {
+                context?.alertBox("error", res?.message);
+                setIsLoading(false)
+            }
+
+        });
+
+    }
+
+
+
+
+
 
     return (
         <section className='py-10 w-full bg-gray-100 flex items-center justify-center relative overflow-hidden'>
@@ -20,29 +99,35 @@ const Login = () => {
                 <div className='bg-white p-10 rounded-lg border border-[rgba(0,0,0,0.1)] w-[500px] m-auto'>
                     <h1 className='text-center text-[20px] font-[500] text-gray-800 mb-6'>Login to your account</h1>
 
-                    <div className='my-4 w-full'>
-                        <TextField id="emailField" label="Email" variant="outlined" className='w-full' />
-                    </div>
+                    <form onSubmit={handleSubmit}>
+                        <div className='my-4 w-full'>
+                            <TextField id="emailField" label="Email" variant="outlined" className='w-full' name='email' onChange={onChangeInput} disabled={isLoading === true ? true : false} value={formFields.email} />
+                        </div>
 
-                    <div className='my-4 w-full relative'>
-                        <TextField id="passwordField" label="Password" variant="outlined" className='w-full' type={`${isShowPassword === true ? 'text' : 'password'}`} />
+                        <div className='my-4 w-full relative'>
+                            <TextField id="passwordField" label="Password" variant="outlined" className='w-full' type={`${isShowPassword === true ? 'text' : 'password'}`} name='password' onChange={onChangeInput} disabled={isLoading === true ? true : false} value={formFields.password} />
 
-                        <IconButton aria-label="password" size="large" className='!absolute top-[5px] right-[5px] z-50' onClick={() => setIsShowPassword(!isShowPassword)}>
-                            {
-                                isShowPassword === true ?
-                                    <FaEye size={20} />
-                                    : <FaEyeSlash size={20} />
-                            }
-                        </IconButton>
-                    </div>
+                            <IconButton aria-label="password" size="large" className='!absolute top-[5px] right-[5px] z-50' onClick={() => setIsShowPassword(!isShowPassword)}>
+                                {
+                                    isShowPassword === true ?
+                                        <FaEye size={20} />
+                                        : <FaEyeSlash size={20} />
+                                }
+                            </IconButton>
+                        </div>
 
-                    <div className='py-1'>
-                        <Link href={"/forgot-password"} className='text-[16px] font-[500] text-gray-700 hover:text-primary '>Forgot Password</Link>
-                    </div>
+                        <div className='py-1'>
+                            <Link href={"/forgot-password"} className='text-[16px] font-[500] text-gray-700 hover:text-primary '>Forgot Password</Link>
+                        </div>
 
-                    <div className='my-4 w-full relative'>
-                        <Button className='w-full btn-g !py-4 !text-[16px] '>Login</Button>
-                    </div>
+                        <div className='my-4 w-full relative'>
+                            <Button type='submit' className='w-full btn-g !py-4 !text-[16px] ' disabled={!validateValue}>
+                                {
+                                    isLoading === true ? <CircularProgress /> : 'Login'
+                                }
+                            </Button>
+                        </div>
+                    </form>
 
                     <div className='text-center text-[15px] text-gray-600 mb-3'>
                         <span className=''>Not registred?

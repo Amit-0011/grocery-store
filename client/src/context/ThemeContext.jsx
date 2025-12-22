@@ -6,6 +6,7 @@ import toast, { Toaster } from "react-hot-toast";
 const ThemeProvider = ({ children }) => {
 
     const [isOpenAddressBox, setIsOpenAddressBox] = useState(false);
+    const [isLogin, setIsLogin] = useState(false)
 
     const isOpenAddressPannel = () => {
         setIsOpenAddressBox(!isOpenAddressBox)
@@ -23,7 +24,9 @@ const ThemeProvider = ({ children }) => {
         setIsOpenAddressBox,
         isOpenAddressBox,
         isOpenAddressPannel,
-        alertBox
+        alertBox,
+        setIsLogin,
+        isLogin
     }
 
     return (
