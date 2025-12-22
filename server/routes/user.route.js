@@ -8,7 +8,7 @@ userRouter.post('/verifyEmail', verifyEmailController)
 userRouter.post('/login', loginUserController)
 userRouter.get('/logout', logoutController)
 userRouter.post('/forgot-password', forgotPasswordController)
-userRouter.post('/verify-forgot-otp', verifyForgotPasswordOTP)
+userRouter.post('/verify-forgot-password-otp', verifyForgotPasswordOTP)
 userRouter.post('/forgot-password/change-password', changePasswordController)
 userRouter.post('/resend-otp', resendOtpController)
 

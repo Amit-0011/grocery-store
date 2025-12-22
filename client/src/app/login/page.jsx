@@ -29,12 +29,15 @@ const Login = () => {
 
     const router = useRouter();
 
-    useEffect(()=> {
+    useEffect(() => {
         const token = Cookies.get("accessToken")
         if (token !== undefined && token !== null && token !== "") {
             router.push("/");
         }
-    },[]);
+
+        Cookies.remove("userEmail")
+        Cookies.remove("actionType")
+    }, []);
 
     const onChangeInput = (e) => {
         const { name, value } = e.target;

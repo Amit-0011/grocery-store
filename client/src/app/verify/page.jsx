@@ -69,6 +69,23 @@ const Verify = () => {
             })
         }
 
+        if (actionType === "forgot-password") {
+            postData("/api/user/verify-forgot-password-otp", {
+                email: Cookies.get('userEmail'),
+                otp: otp
+            }).then((res) => {
+                if (res?.error === false) {
+                    setIsLoading(false)
+                    context.alertBox("success", res?.message)
+                    router.push("/forgot-password/change-password");
+                } else {
+                    context.alertBox("error", res?.message)
+                    setIsLoading(false)
+
+                }
+            })
+        }
+
     }
 
     const resendOTP = () => {

@@ -379,8 +379,8 @@ export async function changePasswordController(request, response) {
 
     return response.status(200).json({
       message: "Password updated successfully",
-      error: true,
-      success: false,
+      error: false,
+      success: true,
     });
   } catch (error) {
     return response.status(500).json({
