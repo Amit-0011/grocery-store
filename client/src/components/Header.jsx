@@ -1,14 +1,57 @@
+"use client"
 import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
+import React, { useContext, useRef, useState } from 'react'
 import Search from './Search'
 import { FaRegHeart } from "react-icons/fa";
 import { HiOutlineShoppingBag } from "react-icons/hi";
 import Nav from './Nav';
 import Tooltip from '@mui/material/Tooltip';
+import { MyContext } from '@/context/ThemeProvider';
+import { Button } from '@mui/material'
+import { FaCircleUser } from "react-icons/fa6";
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import { FaRegUser } from "react-icons/fa6";
+import { MdOutlineLocationOn } from "react-icons/md";
+import { IoMdLogOut } from "react-icons/io";
+import { fetchDataFromApp } from '@/utils/api'
+import Cookies from 'js-cookie'
+import { useRouter } from 'next/navigation'
+
 
 
 const Header = () => {
+
+    const [anchorEl, setAnchorEl] = useState(null);
+    const open = Boolean(anchorEl);
+    const handleClick = (event) => {
+        setAnchorEl(event.currentTarget);
+    };
+    const handleClose = () => {
+        setAnchorEl(null);
+    };
+
+    const context = useContext(MyContext)
+
+    const router = useRouter();
+
+    const logout = () =>{
+        setAnchorEl(null);
+
+        fetchDataFromApp(`/api/user/logout?token=${Cookies.get('accessToken')}`, {withCredentials: true}).then(
+        (res) => {
+            if (res.error === false) {
+                context.setIsLogin(false);
+                Cookies.remove('accessToken')
+                Cookies.remove('refreshToken')
+                context.setUser(null)
+                router.push("/")
+            }
+        })
+
+    }
+
     return (
         <>
             <div className='headerWrapper sticky top-0 z-50 bg-white shadow-sm'>
@@ -23,11 +66,90 @@ const Header = () => {
                         <Search placeholder='Search for products...' width='800' />
 
                         <div className='flex items-center gap-5 '>
-                            <div className='flex items-center gap-3'>
-                                <Link href={"/login"} className='hover:text-primary' >Login</Link>
-                                <span>|</span>
-                                <Link href={"/register"} className='hover:text-primary'>Register</Link>
-                            </div>
+                            {
+                                context?.isLogin === false ?
+                                    <div className='flex items-center gap-3'>
+                                        <Link href={"/login"} className='hover:text-primary' >Login</Link>
+                                        <span>|</span>
+                                        <Link href={"/register"} className='hover:text-primary'>Register</Link>
+                                    </div> 
+                                    :
+
+                                    <div className='flex items-center gap-1 relative'>
+                                        <Button className='capitalize! text-gray-800! text-left! justify-start! gap-3 bg-gray-200! px-3!' onClick={handleClick}>
+                                            <FaCircleUser size={30} className='text-gray-500 ' />
+                                            <div className='info flex flex-col leading-5'>
+                                                <span className='text-gray-600 lowercase'>{context?.user?.email}</span>
+                                                <span>{context?.user?.name.toLowerCase()}</span>
+                                            </div>
+                                        </Button>
+
+                                        <Menu
+                                            anchorEl={anchorEl}
+                                            id="account-menu"
+                                            open={open}
+                                            onClose={handleClose}
+                                            onClick={handleClose}
+                                            slotProps={{
+                                                paper: {
+                                                    elevation: 0,
+                                                    sx: {
+                                                        overflow: 'visible',
+                                                        filter: 'drop-shadow(0px 2px 8px rgba(0,0,0,0.32))',
+                                                        mt: 1.5,
+                                                        '& .MuiAvatar-root': {
+                                                            width: 32,
+                                                            height: 32,
+                                                            ml: -0.5,
+                                                            mr: 1,
+                                                        },
+                                                        '&::before': {
+                                                            content: '""',
+                                                            display: 'block',
+                                                            position: 'absolute',
+                                                            top: 0,
+                                                            right: 14,
+                                                            width: 10,
+                                                            height: 10,
+                                                            bgcolor: 'background.paper',
+                                                            transform: 'translateY(-50%) rotate(45deg)',
+                                                            zIndex: 0,
+                                                        },
+                                                    },
+                                                },
+                                            }}
+                                            transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+                                            anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+                                        >
+                                            <MenuItem onClick={handleClose}>
+                                               <div className='flex items-center gap-1 w-full'>
+                                                <span className='w-5 flex'><FaRegUser size={17} /></span> My Profile
+                                               </div>
+                                            </MenuItem>
+
+                                            <MenuItem onClick={handleClose}>
+                                               <div className='flex items-center gap-1 w-full'>
+                                                <span className='w-5 flex'><FaRegHeart size={17} /></span> My List
+                                               </div>
+                                            </MenuItem>
+
+                                            <MenuItem onClick={handleClose}>
+                                               <div className='flex items-center gap-1 w-full'>
+                                                <span className='w-5 flex'><MdOutlineLocationOn size={24} /></span> Address
+                                               </div>
+                                            </MenuItem>
+
+                                            <MenuItem onClick={logout}>
+                                               <div className='flex items-center gap-1 w-full'>
+                                                <span className='w-5 flex'><IoMdLogOut size={17} /></span> Logout
+                                               </div>
+                                            </MenuItem>
+                                            
+                                        </Menu>
+                                    </div>
+
+                            }
+
 
                             <div className='flex items-center gap-8 '>
                                 <Tooltip title="Wishlist">

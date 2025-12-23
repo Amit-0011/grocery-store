@@ -13,7 +13,11 @@ import Cookies from 'js-cookie';
 import CircularProgress from '@mui/material/CircularProgress';
 import { postData } from '@/utils/api';
 
+import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import { firebaseApp } from '@/firebase';
 
+const auth = getAuth(firebaseApp);
+const googleProvider = new GoogleAuthProvider();
 
 const Login = () => {
 
@@ -35,7 +39,6 @@ const Login = () => {
             router.push("/");
         }
 
-        Cookies.remove("userEmail")
         Cookies.remove("actionType")
     }, []);
 
@@ -73,6 +76,8 @@ const Login = () => {
                 context?.alertBox("success", res?.message);
                 Cookies.set('accessToken', res?.data?.accessToken);
                 Cookies.set('refreshToken', res?.data?.refreshToken);
+                Cookies.set('userName', res?.data?.userName);
+                Cookies.set('userEmail', res?.data?.userEmail);
 
                 setFormFields({
                     email: "",
@@ -91,6 +96,63 @@ const Login = () => {
 
     }
 
+    const signInWithGoogle = () => {
+        signInWithPopup(auth, googleProvider)
+            .then((result) => {
+                // This gives you a Google Access Token. You can use it to access the Google API.
+                const credential = GoogleAuthProvider.credentialFromResult(result);
+                const token = credential.accessToken;
+                // The signed-in user info.
+                const user = result.user;
+
+                const fields = {
+                    name: user?.providerData[0]?.displayName,
+                    email: user?.providerData[0]?.email,
+                    password: null,
+                    avatar: user?.providerData[0]?.photoURL,
+                    phone: user?.providerData[0]?.phoneNumber,
+                    verify_Email: true,
+                    signUpWithGoogle: true
+                }
+
+                postData("/api/user/authWithGoogle", fields).then((res) => {
+                    if (res?.error !== true) {
+                        setIsLoading(false);
+                        context?.alertBox("success", res?.message);
+                        Cookies.set('accessToken', res?.data?.accessToken);
+                        Cookies.set('refreshToken', res?.data?.refreshToken);
+                        Cookies.set('userName', res?.data?.userName);
+                        Cookies.set('userEmail', res?.data?.userEmail);
+
+                        setFormFields({
+                            email: "",
+                            password: ""
+                        });
+
+                        context.setIsLogin(true);
+                        router.push("/")
+
+                    } else {
+                        context?.alertBox("error", res?.message);
+                        setIsLoading(false)
+                    }
+
+                });
+
+                // IdP data available using getAdditionalUserInfo(result)
+                // ...
+            }).catch((error) => {
+                // Handle Errors here.
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                // The email of the user's account used.
+                const email = error.customData.email;
+                // The AuthCredential type that was used.
+                const credential = GoogleAuthProvider.credentialFromError(error);
+                context?.alertBox("error", errorMessage);
+                // ...
+            });
+    }
 
 
 
@@ -149,8 +211,9 @@ const Login = () => {
                         variant="outlined"
                         size='large'
                         className='w-full !bg-gray-200 !text-gray-800 !font-[600] !py-3 !border !border-[rgba(0,0,0,0.1)]'
+                        onClick={signInWithGoogle}
                     >
-                        Sign Up With Google
+                        Sign in With Google
                     </Button>
 
                 </div>

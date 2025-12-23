@@ -195,6 +195,8 @@ export async function loginUserController(request, response) {
       data: {
         accessToken,
         refreshToken,
+        userEmail: user?.email,
+        userName: user?.name,
       },
     });
   } catch (error) {
@@ -412,12 +414,12 @@ export async function resendOtpController(request, response) {
   user.otpExpires = Date.now() + 120000;
 
   // Send Verification email
-    await sendEmailFun({
-      sendTo: email,
-      subject: "verify email from PatnaSnacks",
-      text: "",
-      html: VerifificationEmail(user.name, verifyCode),
-    });
+  await sendEmailFun({
+    sendTo: email,
+    subject: "verify email from PatnaSnacks",
+    text: "",
+    html: VerifificationEmail(user.name, verifyCode),
+  });
 
   await user.save();
 
@@ -428,5 +430,90 @@ export async function resendOtpController(request, response) {
   });
 }
 
+export async function authWithGoogle(request, response) {
+  const { name, email, password, avatar, mobile, role } = request.body;
 
-// time 23min. #17
+  try {
+    const existUser = await UserModel.findOne({ email: email });
+    if (!existUser) {
+      const user = await UserModel.create({
+        name: name,
+        mobile: mobile,
+        email: email,
+        password: "null",
+        avatar: avatar,
+        role: role,
+        verify_Email: true,
+        signUpWithGoogle: true,
+      });
+
+      await user.save();
+
+      const accessToken = await generateAccessToken(user?._id);
+      const refreshToken = await generateRefreshToken(user?._id);
+
+      await UserModel.findByIdAndUpdate(user?._id, {
+        last_login_date: new Date(),
+      });
+
+      const cookiesOptions = {
+        httpOnly: true,
+        secure: true,
+        sameSite: "None",
+      };
+
+      response.cookie("accessToken", accessToken, cookiesOptions);
+      response.cookie("refreshToken", refreshToken, cookiesOptions);
+
+      return response.json({
+        message: "Login successfully",
+        error: false,
+        success: true,
+        data: {
+          accessToken,
+          refreshToken,
+          userEmail: user?.email,
+          userName: user?.name,
+        }
+      })
+
+    }else{
+      const accessToken = await generateAccessToken(existUser?._id);
+      const refreshToken = await generateRefreshToken(existUser?._id);
+
+      await UserModel.findByIdAndUpdate(existUser?._id, {
+        last_login_date: new Date(),
+      });
+
+      const cookiesOptions = {
+        httpOnly: true,
+        secure: true,
+        sameSite: "None",
+      };
+
+      response.cookie("accessToken", accessToken, cookiesOptions);
+      response.cookie("refreshToken", refreshToken, cookiesOptions);
+
+      return response.json({
+        message: "Login successfully",
+        error: false,
+        success: true,
+        data: {
+          accessToken,
+          refreshToken,
+          userEmail: existUser?.email,
+          userName: existUser?.name,
+        }
+      })
+
+    }
+
+  } catch (error) {
+    return response.status(500).json({
+      success: false,
+      error: true,
+      message: error.message || error,
+    });
+  }
+}
+
