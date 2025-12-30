@@ -112,7 +112,7 @@ const Sidebar = () => {
                 {
                     sidebarTab && sidebarTab?.map((item, index) => {
                         return (
-                            <>
+                            <React.Fragment key={item.name}>
                                 {
                                     item?.href !== null ?
                                         <Link href={item?.href} key={index}>
@@ -153,7 +153,7 @@ const Sidebar = () => {
                                     </Collapse>
                                 }
 
-                            </>
+                            </React.Fragment>
                         )
                     })
                 }
