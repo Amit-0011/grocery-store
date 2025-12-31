@@ -21,7 +21,7 @@ app.use(helmet({
 
 app.get("/", (request, response)=>{
     response.json({
-        message: "Server is running " + process.env.PORT
+        message: "Server is running "
     })
 })
 

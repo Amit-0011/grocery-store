@@ -9,7 +9,10 @@ import { FaRegHeart } from "react-icons/fa";
 import Tooltip from '@mui/material/Tooltip';
 import TextField from '@mui/material/TextField';
 
-
+export const metadata = {
+    title: "PRODUCTS DETSILS PAGE",
+    description: "PRODUCTS DETSILS",
+};
 
 
 const ProductDetailsComponent = () => {
