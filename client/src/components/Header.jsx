@@ -47,6 +47,7 @@ const Header = () => {
                 Cookies.remove('accessToken')
                 Cookies.remove('refreshToken')
                 context.setUser(null)
+                context?.alertBox("success", res?.message);
                 router.push("/")
             }
         })
