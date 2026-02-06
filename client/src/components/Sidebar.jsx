@@ -1,4 +1,3 @@
-"use client"
 import { Button } from '@mui/material';
 import React, { useState } from 'react'
 import { LiaAngleDownSolid } from "react-icons/lia";

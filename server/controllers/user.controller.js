@@ -430,6 +430,7 @@ export async function resendOtpController(request, response) {
   });
 }
 
+// login with google controller
 export async function authWithGoogle(request, response) {
   const { name, email, password, avatar, mobile, role } = request.body;
 

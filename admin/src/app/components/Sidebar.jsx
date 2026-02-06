@@ -1,5 +1,5 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { RxDashboard } from "react-icons/rx";
 import { LiaImageSolid } from "react-icons/lia";
 import { MdOutlineCategory } from "react-icons/md";
@@ -13,9 +13,33 @@ import { LiaAngleDownSolid } from "react-icons/lia";
 import Link from 'next/link';
 import { Collapse } from 'react-collapse';
 
+import { MyContext } from '@/context/ThemeProvider';
+import { useRouter } from 'next/navigation';
+import { fetchDataFromApp } from '@/utils/api';
+import Cookies from 'js-cookie'
+
 const Sidebar = () => {
 
     const [isOpenTab, setIsOpenTab] = useState(null)
+
+    const context = useContext(MyContext)
+    const router = useRouter();
+
+    const logout = () => {
+
+        fetchDataFromApp(`/api/user/logout?token=${Cookies.get('accessToken')}`, { withCredentials: true }).then(
+            (res) => {
+                if (res.error === false) {
+                    context.setIsLogin(false);
+                    Cookies.remove('accessToken')
+                    Cookies.remove('refreshToken')
+                    context.setUser(null)
+                    context?.alertBox("success", res?.message);
+                    router.push("/login")
+                }
+            })
+
+    }
 
     const sidebarTab = [
         {
@@ -96,9 +120,11 @@ const Sidebar = () => {
         {
             name: "Logout",
             icon: <IoIosLogOut size={20} className='group-hover:text-primary' />,
-            href: null
+            href: null,
+            isLogout: true  // Added
         }
     ]
+
 
     return (
         <aside className='w-full px-2 sticky top-0 z-50'>
@@ -126,14 +152,36 @@ const Sidebar = () => {
 
                                         :
 
+                                        // old button
+                                        // <Button
+                                        //     className='w-full! text-left! justify-start! capitalize! text-gray-800! text-[16px]! hover:bg-gray-200! px-4! py-[8px]! gap-3! group'
+                                        //     key={index} onClick={() => setIsOpenTab(isOpenTab === index ? null : index)}>
+                                        //     {item?.icon}{item?.name}
+                                        //     {
+                                        //         item?.children && <LiaAngleDownSolid size={15} className={`ml-auto transition-all ${isOpenTab === index && 'rotate-180'}`} />
+                                        //     }
+                                        // </Button>
+
+                                        // added new button
                                         <Button
                                             className='w-full! text-left! justify-start! capitalize! text-gray-800! text-[16px]! hover:bg-gray-200! px-4! py-[8px]! gap-3! group'
-                                            key={index} onClick={() => setIsOpenTab(isOpenTab === index ? null : index)}>
+                                            key={index} 
+                                            onClick={() => {
+                                                // If it's logout button, call handleLogout
+                                                if (item?.isLogout) {
+                                                    logout();
+                                                } else {
+                                                    setIsOpenTab(isOpenTab === index ? null : index);
+                                                }
+                                            }}
+                                        >
                                             {item?.icon}{item?.name}
                                             {
                                                 item?.children && <LiaAngleDownSolid size={15} className={`ml-auto transition-all ${isOpenTab === index && 'rotate-180'}`} />
                                             }
                                         </Button>
+
+                                        
                                 }
 
                                 {
@@ -164,3 +212,4 @@ const Sidebar = () => {
 }
 
 export default Sidebar
+
