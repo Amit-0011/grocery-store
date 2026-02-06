@@ -313,7 +313,8 @@ export async function verifyForgotPasswordOTP(request, response) {
       });
     }
 
-    const currentTime = new Date().toString();
+    // const currentTime = new Date().toString();
+    const currentTime = Date.now();
 
     if (user.otpExpires < currentTime) {
       return response.status(400).json({
