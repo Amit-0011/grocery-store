@@ -6,6 +6,18 @@ This project is designed with **scalability, performance, and real-world product
 
 ---
 
+# 🌐 Live URL
+
+**Client Store:**
+[https://grocery-store-client-tau.vercel.app](https://grocery-store-client-tau.vercel.app)
+
+**Admin Dashboard:**
+[https://grocery-store-admin.vercel.app](https://grocery-store-admin.vercel.app)
+
+⚠️ Some admin features require authentication credentials.
+
+---
+
 # 🚀 Tech Stack
 
 ## Frontend (Client Store)
@@ -15,31 +27,31 @@ This project is designed with **scalability, performance, and real-world product
 * **Firebase Authentication**
 * **Axios for API communication**
 * **Swiper, Image Zoom, Range Slider, Phone Input**
-* **Hot Toast notifications**
+* **React Hot Toast notifications**
 
 ### Key Capabilities
 
-* Product browsing & filtering
-* Cart & checkout flow
-* Authentication & user sessions
-* Responsive modern UI
-* Image zoom & interactive sliders
+* Product browsing and filtering
+* Cart and checkout flow
+* Secure authentication and sessions
+* Fully responsive modern UI
+* Interactive image zoom and sliders
 
 ---
 
 ## Admin Dashboard
 
 * **Next.js 16 + React 19**
-* **Material UI + Tailwind**
+* **Material UI + Tailwind CSS**
 * **Recharts for analytics**
-* **Firebase auth + secure cookies**
+* **Firebase authentication with secure cookies**
 
 ### Admin Features
 
 * Product CRUD management
-* Category & inventory control
-* Order tracking & updates
-* Dashboard analytics & charts
+* Category and inventory control
+* Order tracking and status updates
+* Analytics dashboard with charts
 * Secure admin authentication
 
 ---
@@ -48,17 +60,17 @@ This project is designed with **scalability, performance, and real-world product
 
 * **Node.js + Express 5**
 * **MongoDB + Mongoose**
-* **JWT Authentication**
+* **JWT authentication**
 * **Cloudinary image uploads**
 * **Multer file handling**
 * **Nodemailer email services**
-* **Security middleware (Helmet, CORS, Cookies)**
+* **Security middleware (Helmet, CORS, Cookie Parser)**
 
 ### Backend Responsibilities
 
-* REST API for products, users, orders
-* Authentication & authorization
-* Image storage & delivery
+* REST APIs for products, users, and orders
+* Authentication and authorization
+* Image storage and delivery
 * Email notifications
 * Secure session handling
 
@@ -69,9 +81,9 @@ This project is designed with **scalability, performance, and real-world product
 ```
 root/
 │
-├── admin/        # Admin dashboard (Next.js)
-├── grocery-store/# Customer storefront (Next.js)
-└── server/       # Express + MongoDB API
+├── admin/         # Admin dashboard (Next.js)
+├── grocery-store/ # Customer storefront (Next.js)
+└── server/        # Express + MongoDB API
 ```
 
 ---
@@ -85,7 +97,7 @@ git clone https://github.com/Amit-0011/grocery-store.git
 cd grocery-store
 ```
 
-## 2. Install Dependencies
+## 2. Install Dependencies & Run
 
 ### Client Store
 
@@ -121,8 +133,8 @@ This project uses **separate environment variables** for:
 * Client storefront
 * Admin dashboard
 
-Never commit real credentials to GitHub.
-Always use `.env.local` or deployment secrets.
+❗ Never commit real credentials to GitHub.
+Always use `.env.local` or deployment-level secrets.
 
 ---
 
@@ -154,7 +166,7 @@ CLIENT_URL=http://localhost:3000
 
 ---
 
-# 🛍️ Frontend Store (`grocery-store/.env`)
+# 🛍️ Frontend Store (`grocery-store/.env.local`)
 
 ```
 NEXT_PUBLIC_APP_API_URL=http://localhost:8080
@@ -171,7 +183,7 @@ NEXT_PUBLIC_APP_FIREBASE_APP_MEASUREMENT_ID=
 
 ---
 
-# 🛠️ Admin Dashboard (`admin/.env`)
+# 🛠️ Admin Dashboard (`admin/.env.local`)
 
 ```
 NEXT_PUBLIC_APP_API_URL=http://localhost:8080
@@ -192,14 +204,14 @@ NEXT_PUBLIC_APP_FIREBASE_APP_MEASUREMENT_ID=
 
 * **Never push `.env` files** to GitHub
 * Rotate secrets immediately if exposed
-* Use **different credentials** for dev and production
+* Use **different credentials** for development and production
 * Store production secrets in:
 
   * Vercel Environment Variables
   * Render / Railway Secrets
-  * MongoDB Atlas config
+  * MongoDB Atlas configuration
 
-If you ignore this, your app **will get abused** once public.
+Ignoring this will eventually lead to **credential abuse or data compromise**.
 
 ---
 
@@ -207,56 +219,57 @@ If you ignore this, your app **will get abused** once public.
 
 ### Customer Side
 
-* Browse products with filters
-* Add to cart & checkout
-* Secure login/signup
-* Responsive UX
+* Browse and filter products
+* Add to cart and checkout
+* Secure login and signup
+* Responsive shopping experience
 
 ### Admin Side
 
-* Manage products, orders, users
+* Manage products, orders, and users
 * View analytics dashboard
-* Upload images to Cloudinary
+* Upload product images to Cloudinary
 
 ### Backend
 
-* JWT auth & protected routes
-* MongoDB data models
-* File uploads & email services
+* JWT-based protected routes
+* MongoDB data persistence
+* File uploads and email services
 
 ---
 
 # 🧠 Architecture Notes
 
-This is a **three-tier architecture**:
+This project follows a **three-tier architecture**:
 
-* **Presentation layer** → Next.js client & admin
-* **Application layer** → Express API
-* **Data layer** → MongoDB
+* **Presentation Layer** → Next.js (client + admin)
+* **Application Layer** → Express API
+* **Data Layer** → MongoDB
 
-Clean separation makes scaling, testing, and deployment easier.
+This separation improves **scalability, maintainability, and deployment flexibility**.
 
 ---
 
 # 📈 Future Improvements
 
-Here’s the honest part — what’s *missing* if you want this to look truly professional:
+To reach **true production/SaaS level**, the following are still needed:
 
-* Payment gateway integration (Stripe/Razorpay)
+* Payment gateway integration (Stripe or Razorpay)
 * Role-based access control (RBAC)
-* Server-side caching (Redis)
-* Unit & integration tests
+* Redis caching layer
+* Unit and integration testing
 * Dockerized deployment
-* CI/CD pipeline
+* CI/CD pipeline and monitoring
 
-Without these, it’s a **good portfolio project**, not a **production-ready SaaS**.
+Without these, the project is a **strong portfolio system**, but **not fully production-hardened**.
 
 ---
 
 # 🧑‍💻 Author
 
-Built by **Amit Kumar**
-If you’re serious about full-stack engineering, this project is a strong foundation — but only if you keep iterating and polishing it.
+**Amit Kumar**
+
+If you're serious about becoming a strong full-stack engineer, keep iterating, scaling, and hardening this project.
 
 ---
 
