@@ -81,8 +81,8 @@ root/
 ## 1. Clone Repository
 
 ```
-git clone <your-repo-url>
-cd <repo-name>
+git clone https://github.com/Amit-0011/grocery-store.git
+cd grocery-store
 ```
 
 ## 2. Install Dependencies
@@ -203,18 +203,6 @@ If you ignore this, your app **will get abused** once public.
 
 ---
 
-# 🧠 Pro Tip (Real-World Practice)
-
-Serious production apps also include:
-
-* `.env.example` file (no real secrets)
-* Secret rotation policy
-* Separate **dev / staging / prod** configs
-* Backend validation for required env variables
-
-Without these, the project is **portfolio-level**, not **production-grade**.
-
-
 # ✨ Core Features
 
 ### Customer Side
@@ -267,7 +255,7 @@ Without these, it’s a **good portfolio project**, not a **production-ready Saa
 
 # 🧑‍💻 Author
 
-Built by **[Your Name]**
+Built by **Amit Kumar**
 If you’re serious about full-stack engineering, this project is a strong foundation — but only if you keep iterating and polishing it.
 
 ---
