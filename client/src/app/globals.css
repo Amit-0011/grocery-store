@@ -1,57 +1,143 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #02B290;
+  --color-primary: #02b290;
   --color-secondary: #353535;
 }
 
-::-webkit-scrollbar{width: 8px !important; height: 8px !important;}
-::-webkit-scrollbar-thumb{background: #02B290;}
-::-webkit-scrollbar-track{background: #fff;}
+::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}
+::-webkit-scrollbar-thumb {
+  background: #02b290;
+}
+::-webkit-scrollbar-track {
+  background: #fff;
+}
 
-.container {width: 96%; margin: auto;}
+.container {
+  width: 96%;
+  margin: auto;
+}
 
-.swiper-button-next, .swiper-button-prev{display: flex; align-items: center; justify-content: center; width: 50px !important; height: 50px !important; background: #fff !important; border-radius: 100% !important;}
-.swiper-button-next svg, .swiper-button-prev svg{color: #000 !important; width: 15px !important;}
-.swiper-button-next:hover, .swiper-button-prev:hover{@apply !bg-primary}
-.swiper-button-next:hover svg, .swiper-button-prev:hover:hover svg{color: #fff !important;}
+.swiper-button-next,
+.swiper-button-prev {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px !important;
+  height: 50px !important;
+  background: #fff !important;
+  border-radius: 100% !important;
+}
+.swiper-button-next svg,
+.swiper-button-prev svg {
+  color: #000 !important;
+  width: 15px !important;
+}
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  @apply !bg-primary;
+}
+.swiper-button-next:hover svg,
+.swiper-button-prev:hover:hover svg {
+  color: #fff !important;
+}
 
+.MuiTabs-list button {
+  font-weight: 600 !important;
+}
+.MuiTabs-list .Mui-selected {
+  @apply !text-primary;
+}
+.MuiTabs-indicator {
+  background-color: #02b290 !important;
+}
 
-.MuiTabs-list button{font-weight: 600 !important;}
-.MuiTabs-list .Mui-selected{@apply !text-primary}
-.MuiTabs-indicator{background-color: #02B290 !important;}
+.MuiTabScrollButton-root svg {
+  font-size: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+}
 
-.MuiTabScrollButton-root svg{font-size: 20px !important; width: 20px !important; height: 20px !important;}
+.btn-border-g {
+  border: 1px solid #02b290 !important;
+  font-weight: 600 !important;
+  color: #02b290 !important;
+}
+.btn-border-g:hover {
+  background: #02b290 !important;
+  color: #fff !important;
+  border: 1px solid #02b290 !important;
+}
 
-.btn-border-g{border: 1px solid #02B290 !important; font-weight: 600 !important; color: #02B290 !important;}
-.btn-border-g:hover{background: #02B290 !important; color: #fff !important; border: 1px solid #02B290 !important; }
+.btn-g {
+  border: 1px solid #02b290 !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  background: #02b290 !important;
+  padding: 8px 15px !important;
+}
+.btn-g:hover {
+  color: #fff !important;
+  background: #353535 !important;
+}
 
-.btn-g{border: 1px solid #02B290 !important; font-weight: 600 !important; color: #fff !important; background: #02B290 !important; padding: 8px 15px !important;}
-.btn-g:hover{color: #fff !important; background: #353535 !important;  }
+hr {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
 
-hr{border-color: rgba(0,0,0,0.1) !important;}
+.scroll::-webkit-scrollbar-thumb {
+  background: #ccc !important;
+}
+MuiTypography-root .MuiFormGroup-root,
+.MuiTypography-root {
+  font-size: 14px !important;
+}
 
-.scroll::-webkit-scrollbar-thumb{background: #ccc !important;}MuiTypography-root
-
-.MuiFormGroup-root, .MuiTypography-root{font-size: 14px !important; }
-
-.MuiFormGroup-root .Mui-checked .MuiSvgIcon-root{fill: #02B290 !important; }
-.Mui-checked .MuiSvgIcon-root{fill: #02B290 !important; }
-.MuiFormGroup-root .MuiFormControlLabel-root .MuiCheckbox-root{padding: 5px !important; padding-left: 10px !important;}
-.MuiCheckbox-root{padding: 5px !important; padding-left: 10px !important;}
-.ratingFilter .MuiCheckbox-root{padding-left: 0px !important;}
+.MuiFormGroup-root .Mui-checked .MuiSvgIcon-root {
+  fill: #02b290 !important;
+}
+.Mui-checked .MuiSvgIcon-root {
+  fill: #02b290 !important;
+}
+.MuiFormGroup-root .MuiFormControlLabel-root .MuiCheckbox-root {
+  padding: 5px !important;
+  padding-left: 10px !important;
+}
+.MuiCheckbox-root {
+  padding: 5px !important;
+  padding-left: 10px !important;
+}
+.ratingFilter .MuiCheckbox-root {
+  padding-left: 0px !important;
+}
 
 .ReactCollapse--collapse {
   transition: height 300ms;
 }
 
-.range-slider{height: 5px !important;}
-.range-slider .range-slider__thumb, .range-slider .range-slider__range{@apply !bg-primary}
-.range-slider .range-slider__thumb{width: 18px !important; height: 18px !important;}
+.range-slider {
+  height: 5px !important;
+}
+.range-slider .range-slider__thumb,
+.range-slider .range-slider__range {
+  @apply !bg-primary;
+}
+.range-slider .range-slider__thumb {
+  width: 18px !important;
+  height: 18px !important;
+}
 
-.MuiList-root li{font-size: 14px !important;}
+.MuiList-root li {
+  font-size: 14px !important;
+}
 
-.MuiPaginationItem-circular.Mui-selected{background-color: #02B290 !important; color: #fff !important;}
+.MuiPaginationItem-circular.Mui-selected {
+  background-color: #02b290 !important;
+  color: #fff !important;
+}
 
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
@@ -60,20 +146,74 @@ input::-webkit-inner-spin-button {
 }
 
 /* Firefox */
-input[type=number] {
+input[type="number"] {
   -moz-appearance: textfield;
 }
 
-#QtyDrop .MuiList-root {max-height: 250px !important; overflow-y: scroll !important;}
-#QtyDrop .MuiList-root::-webkit-scrollbar-thumb{background: #ccc !important;}
+#QtyDrop .MuiList-root {
+  max-height: 250px !important;
+  overflow-y: scroll !important;
+}
+#QtyDrop .MuiList-root::-webkit-scrollbar-thumb {
+  background: #ccc !important;
+}
 
-.react-international-phone-country-selector-button{width: 60px !important;}
-.react-international-phone-country-selector-dropdown{border: 0px !important; box-shadow: none;}
-.react-international-phone-input-container .react-international-phone-input{width: 90% !important; }
+.react-international-phone-country-selector-button {
+  width: 60px !important;
+}
+.react-international-phone-country-selector-dropdown {
+  border: 0px !important;
+  box-shadow: none;
+}
+.react-international-phone-input-container .react-international-phone-input {
+  width: 90% !important;
+}
 /* .react-international-phone-input-container .react-international-phone-input:focus{border: solid rgba(0,0,0,0.2) !important;} */
 
-.myAcc .active::before{content: ''; width: 3px; height: 100%; position: absolute; left: 0; top: 0; background: #02B290 !important;}
-.myAcc .active svg{color: #02B290 !important;}
+.myAcc .active::before {
+  content: "";
+  width: 3px;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #02b290 !important;
+}
+.myAcc .active svg {
+  color: #02b290 !important;
+}
 
-.MuiCircularProgress-root {width: 30px !important; height: 30px !important;}
-.MuiCircularProgress-root svg {color:#fff !important;}
+.MuiCircularProgress-root {
+  width: 30px !important;
+  height: 30px !important;
+}
+.MuiCircularProgress-root svg {
+  color: #fff !important;
+}
+
+/* productSlider css */
+.productSlider .swiper-button-next,
+.productSlider .swiper-button-prev {
+  width: 30px !important;
+  height: 30px !important;
+  font-size: 10px !important;
+  padding: 5px;
+}
+
+.productSlider .swiper-button-prev {
+  left: 10px !important;
+}
+
+.productSlider .swiper-button-next {
+  right: 10px !important;
+}
+
+/* catSlider css */
+.catSlider .swiper-button-next,
+.catSlider .swiper-button-prev {
+  width: 30px !important;
+  height: 30px !important;
+  font-size: 10px !important;
+  top: 67px !important;
+  padding: 5px;
+}

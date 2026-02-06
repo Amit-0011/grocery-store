@@ -17,7 +17,7 @@ const ProductSlider = () => {
         spaceBetween={5}
         navigation={true}
         modules={[Navigation]}
-        className="mySwiper"
+        className="productSlider"
       >
         <SwiperSlide className='py-3 px-2'>
           <ProductItem />

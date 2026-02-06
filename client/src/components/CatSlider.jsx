@@ -17,7 +17,7 @@ const CatSlider = () => {
           spaceBetween={20}
           navigation={true}
           modules={[Navigation]}
-          className="mySwiper"
+          className="catSlider"
         >
           <SwiperSlide>
             <Link href={"/products"} className='group'>
@@ -97,6 +97,15 @@ const CatSlider = () => {
                 <img src={"/cat9.png"} alt='category' className='transition group-hover:scale-105' />
               </div>
               <h4 className='text-[15px] font-[500] text-center mt-3 text-gray-700 group-hover:text-primary'>Baby & Pregnancy</h4>
+            </Link>
+          </SwiperSlide>
+
+          <SwiperSlide>
+            <Link href={"/products"} className='group'>
+              <div className='bg-white p-3 w-full h-[110px] rounded-md shadow-md flex items-center justify-center transition group-hover:bg-gray-100'>
+                <img src={"/cat10.png"} alt='category' className='transition group-hover:scale-105' />
+              </div>
+              <h4 className='text-[15px] font-[500] text-center mt-3 text-gray-700 group-hover:text-primary'>Healthcare</h4>
             </Link>
           </SwiperSlide>
 

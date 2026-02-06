@@ -18,6 +18,8 @@ import { IoMdLogOut } from "react-icons/io";
 import { fetchDataFromApp } from '@/utils/api'
 import Cookies from 'js-cookie'
 import { useRouter } from 'next/navigation'
+import { IoBagCheckOutline } from "react-icons/io5";
+import { FiMapPin } from "react-icons/fi";
 
 
 
@@ -37,20 +39,20 @@ const Header = () => {
 
     const router = useRouter();
 
-    const logout = () =>{
+    const logout = () => {
         setAnchorEl(null);
 
-        fetchDataFromApp(`/api/user/logout?token=${Cookies.get('accessToken')}`, {withCredentials: true}).then(
-        (res) => {
-            if (res.error === false) {
-                context.setIsLogin(false);
-                Cookies.remove('accessToken')
-                Cookies.remove('refreshToken')
-                context.setUser(null)
-                context?.alertBox("success", res?.message);
-                router.push("/")
-            }
-        })
+        fetchDataFromApp(`/api/user/logout?token=${Cookies.get('accessToken')}`, { withCredentials: true }).then(
+            (res) => {
+                if (res.error === false) {
+                    context.setIsLogin(false);
+                    Cookies.remove('accessToken')
+                    Cookies.remove('refreshToken')
+                    context.setUser(null)
+                    context?.alertBox("success", res?.message);
+                    router.push("/")
+                }
+            })
 
     }
 
@@ -74,7 +76,7 @@ const Header = () => {
                                         <Link href={"/login"} className='hover:text-primary' >Login</Link>
                                         <span>|</span>
                                         <Link href={"/register"} className='hover:text-primary'>Register</Link>
-                                    </div> 
+                                    </div>
                                     :
 
                                     <div className='flex items-center gap-1 relative'>
@@ -124,29 +126,43 @@ const Header = () => {
                                             anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
                                         >
                                             <MenuItem onClick={handleClose}>
-                                               <div className='flex items-center gap-1 w-full'>
-                                                <span className='w-5 flex'><FaRegUser size={17} /></span> My Profile
-                                               </div>
+                                                <Link href={"/my-account"} >
+                                                    <div className='flex items-center gap-1 w-full'>
+                                                        <span className='w-5 flex'><FaRegUser size={17} /></span> My Profile
+                                                    </div>
+                                                </Link>
                                             </MenuItem>
 
                                             <MenuItem onClick={handleClose}>
-                                               <div className='flex items-center gap-1 w-full'>
-                                                <span className='w-5 flex'><FaRegHeart size={17} /></span> My List
-                                               </div>
+                                                <Link href={"/my-list"} >
+                                                    <div className='flex items-center gap-1 w-full'>
+                                                        <span className='w-5 flex'><FaRegHeart size={17} /></span> My List
+                                                    </div>
+                                                </Link>
                                             </MenuItem>
 
                                             <MenuItem onClick={handleClose}>
-                                               <div className='flex items-center gap-1 w-full'>
-                                                <span className='w-5 flex'><MdOutlineLocationOn size={24} /></span> Address
-                                               </div>
+                                                <Link href={"/address"} >
+                                                    <div className='flex items-center gap-1 w-full'>
+                                                        <span className='w-5 flex'><FiMapPin size={18} /></span> Address
+                                                    </div>
+                                                </Link>
+                                            </MenuItem>
+
+                                            <MenuItem onClick={handleClose}>
+                                                <Link href={"/my-orders"} >
+                                                    <div className='flex items-center gap-1 w-full'>
+                                                        <span className='w-5 flex'><IoBagCheckOutline size={18} /></span> My Orders
+                                                    </div>
+                                                </Link>
                                             </MenuItem>
 
                                             <MenuItem onClick={logout}>
-                                               <div className='flex items-center gap-1 w-full'>
-                                                <span className='w-5 flex'><IoMdLogOut size={17} /></span> Logout
-                                               </div>
+                                                <div className='flex items-center gap-1 w-full'>
+                                                    <span className='w-5 flex'><IoMdLogOut size={17} /></span> Logout
+                                                </div>
                                             </MenuItem>
-                                            
+
                                         </Menu>
                                     </div>
 
