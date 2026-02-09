@@ -133,9 +133,6 @@ This project uses **separate environment variables** for:
 * Client storefront
 * Admin dashboard
 
-❗ Never commit real credentials to GitHub.
-Always use `.env.local` or deployment-level secrets.
-
 ---
 
 # 📦 Backend (`server/.env`)
