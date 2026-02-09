@@ -93,7 +93,7 @@ root/
 ## 1. Clone Repository
 
 ```
-git clone https://github.com/Amit-0011/grocery-store.git
+git clone:- https://github.com/Amit-0011/grocery-store.git
 cd grocery-store
 ```
 
